@@ -1,0 +1,79 @@
+table 'Dim Simulation Run'
+	isHidden
+	lineageTag: 394d37b5-0b5a-41cb-a6cb-ef5361c372e1
+
+	column 'Simulation Run ID'
+		dataType: string
+		isHidden
+		lineageTag: 382b0b2a-aa89-41e2-8c43-c1157ca185dc
+		summarizeBy: none
+		sourceColumn: Simulation Run ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Policy ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b3d9592-39a7-4cd8-b533-611c33063ea4
+		summarizeBy: none
+		sourceColumn: Inventory Policy ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Replication ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eb80b86e-f70f-4f73-9a97-f431a23bc9b3
+		summarizeBy: none
+		sourceColumn: Replication ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Threshold'
+		dataType: double
+		isHidden
+		lineageTag: 2ae8aab0-ef95-4575-a3ba-90f2fe42e915
+		summarizeBy: none
+		sourceColumn: Price Threshold
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Upper Inventory'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bc54e03-8842-4075-9591-d1eb9686033f
+		summarizeBy: none
+		sourceColumn: Upper Inventory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Simulation Run' = m
+		mode: import
+		queryGroup: '30 Dimensions'
+		source =
+				let
+				    Source = #"int_Simulation Run map"
+				in
+				    Source
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

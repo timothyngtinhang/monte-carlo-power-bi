@@ -1,0 +1,26 @@
+table 'Parameter Day Range'
+	lineageTag: f593d2e9-70f3-4fb5-bdb4-ef8db11e7e1a
+
+	column Day
+		dataType: string
+		lineageTag: 74964d4c-0707-4e69-af63-baf7b3ee21af
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Parameter Day Range' = m
+		mode: import
+		queryGroup: '00 Parameter'
+		source =
+				let
+				    Source = {1..365},
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Day"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

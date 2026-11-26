@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Power BI local state and recovery files
+**/.pbi/
+*.tmp
+*.bak
+recovery_snapshot*/
+recovery_engine*/

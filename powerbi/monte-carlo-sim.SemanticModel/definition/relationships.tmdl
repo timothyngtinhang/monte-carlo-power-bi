@@ -1,0 +1,21 @@
+relationship AutoDetected_98682442-b7c3-4afc-992f-74170afde7a8
+	fromColumn: 'Fact Simulation Summary'.'Inventory Policy ID'
+	toColumn: 'Dim Inventory Policy'.'Inventory Policy ID'
+
+relationship c40fa57b-1e8a-e565-2d32-44d20915ae8b
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Bridge Representative Run'.'Simulation Run ID'
+	toColumn: 'Dim Simulation Run'.'Simulation Run ID'
+
+relationship f5ba2845-85ad-c05d-cbc7-aa55fb199579
+	fromColumn: 'Fact Representative Daily'.'Simulation Run ID'
+	toColumn: 'Dim Simulation Run'.'Simulation Run ID'
+
+relationship AutoDetected_c1f994a8-23d3-44f2-b5e6-ced22e39ccce
+	fromColumn: 'Bridge Representative Run'.'Representative Criterion ID'
+	toColumn: 'Dim Representative Criterion'.'Representative Criterion ID'
+
+relationship AutoDetected_605b1e72-0b39-4e53-a812-cd26612b1b46
+	fromColumn: 'Bridge Representative Run'.'Inventory Policy ID'
+	toColumn: 'Dim Inventory Policy'.'Inventory Policy ID'
+

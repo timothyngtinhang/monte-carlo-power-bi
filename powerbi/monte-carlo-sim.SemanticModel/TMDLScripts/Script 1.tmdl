@@ -1,0 +1,73 @@
+createOrReplace
+
+	table '_Measures'
+		lineageTag: 6ddedfa6-1e02-429a-bac3-e05fc42906a6
+
+		measure 'Cost P10' = PERCENTILE.INC('Fact Simulation Summary (2)'[Cost per Apple Eaten], 0.1)
+			lineageTag: 86708651-cff9-44b2-b99d-c9b4cf4dc82b
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Cost P50' = PERCENTILE.INC('Fact Simulation Summary (2)'[Cost per Apple Eaten], 0.5)
+			lineageTag: 61895807-3c45-4992-b82a-ca390f0b39bd
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Cost P90' = PERCENTILE.INC('Fact Simulation Summary (2)'[Cost per Apple Eaten], 0.9)
+			lineageTag: 8d615a5f-b196-4a45-a5ee-7d91ed6f8215
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Spoilage P50' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Spoilage], 0.5)
+			lineageTag: 8e2c2432-01df-4433-917b-a8ebb27914fe
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Spoilage P10' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Spoilage], 0.1)
+			lineageTag: b450b99f-a954-4272-9464-4d551396e350
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Stockout P50' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Apples Stocked Out], 0.5)
+			lineageTag: 864bca55-4cbf-461b-87dc-d5a1187b9f06
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Spoilage P90' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Spoilage], 0.9)
+			lineageTag: 9955a624-1c16-4cd5-b741-866163ea14ce
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Stockout P10' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Apples Stocked Out], 0.1)
+			lineageTag: 1490905b-8612-4ab8-a0b1-392e1bedca0f
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Stockout P90' = PERCENTILE.INC('Fact Simulation Summary (2)'[Total Apples Stocked Out], 0.9)
+			lineageTag: 4795ff97-66d7-40ea-bedc-92a1b60c4a2f
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column 'Column1'
+			dataType: string
+			lineageTag: 4f421961-82a8-4c83-9aa5-3f9eb5ec913c
+			summarizeBy: none
+			sourceColumn: 'Column1'
+
+			annotation SummarizationSetBy = Automatic
+
+		partition '_Measures' = m
+			mode: import
+			source = ```
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    Custom1 = Source,
+				    Custom2 = Custom1
+				in
+				  Custom2
+				```
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+

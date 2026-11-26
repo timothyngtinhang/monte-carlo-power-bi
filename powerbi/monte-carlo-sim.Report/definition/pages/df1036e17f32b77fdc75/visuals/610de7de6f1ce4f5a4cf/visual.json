@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "610de7de6f1ce4f5a4cf",
+  "position": {
+    "x": 757.57188498402559,
+    "y": 505.04792332268369,
+    "z": 4000,
+    "height": 214.69648562300318,
+    "width": 486.64536741214056,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Simulation Summary"
+                    }
+                  },
+                  "Property": "Total Apples Stocked Out"
+                }
+              },
+              "queryRef": "Fact Simulation Summary.Total Apples Stocked Out",
+              "nativeQueryRef": "Sum of Total Apples Stocked Out",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Simulation Summary"
+                        }
+                      },
+                      "Property": "Total Apples Stocked Out"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Sum(Fact Simulation Summary.Total Apples Stocked Out)",
+              "nativeQueryRef": "Count of Total Apples Stocked Out"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Fact Simulation Summary"
+                      }
+                    },
+                    "Property": "Total Apples Stocked Out"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

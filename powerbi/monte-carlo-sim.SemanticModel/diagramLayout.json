@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 39.83050847457627
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 319.08474576271192,
+            "y": 105.6758474576271
+          },
+          "nodeIndex": "Bridge Representative Run",
+          "nodeLineageTag": "225a7913-98f7-4327-94c0-30440eeda548",
+          "size": {
+            "height": 311.08474576271192,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1125.7118644067796,
+            "y": 661.01694915254234
+          },
+          "nodeIndex": "Parameter Day Range",
+          "nodeLineageTag": "f593d2e9-70f3-4fb5-bdb4-ef8db11e7e1a",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 927.03389830508468,
+            "y": 43.472457627118644
+          },
+          "nodeIndex": "Fact Representative Daily",
+          "nodeLineageTag": "e20418ae-a30f-49ba-9b4e-9e5da2b40538",
+          "size": {
+            "height": 490,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1199.3135593220341,
+            "y": 232.03262711864403
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "6ddedfa6-1e02-429a-bac3-e05fc42906a6",
+          "size": {
+            "height": 192.135593220339,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1.6949152542372872,
+            "y": 629.02368180688723
+          },
+          "nodeIndex": "Dim Inventory Policy",
+          "nodeLineageTag": "4e27def4-734f-44b8-8f32-3cfe6155f185",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 628.08474576271192,
+            "y": 169.70564239761381
+          },
+          "nodeIndex": "Dim Simulation Run",
+          "nodeLineageTag": "394d37b5-0b5a-41cb-a6cb-ef5361c372e1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 605.43515790038225,
+            "y": 537.28813559322032
+          },
+          "nodeIndex": "Fact Simulation Summary",
+          "nodeLineageTag": "a6133f1e-2c87-4b20-a4b9-b05c44193896",
+          "size": {
+            "height": 533.89830508474574,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 94.067796610169353
+          },
+          "nodeIndex": "Dim Representative Criterion",
+          "nodeLineageTag": "1362fc41-64bc-4833-9e23-a4bb90d91f40",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 59,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

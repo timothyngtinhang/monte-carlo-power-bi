@@ -1,0 +1,163 @@
+table 'Fact Representative Daily'
+	lineageTag: e20418ae-a30f-49ba-9b4e-9e5da2b40538
+
+	column 'Simulation Run ID'
+		dataType: string
+		lineageTag: 855b4c69-429a-4fc3-a586-d49dda413dad
+		summarizeBy: none
+		sourceColumn: Simulation Run ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Policy ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: e71b2692-d886-4e7a-beb6-6d7aa68ec238
+		summarizeBy: count
+		sourceColumn: Inventory Policy ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Replication ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 19c5437f-8674-4666-912b-519ee4197a32
+		summarizeBy: count
+		sourceColumn: Replication ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Threshold'
+		dataType: double
+		lineageTag: 57dfc6f3-2526-4724-b56b-ea2c54054e3b
+		summarizeBy: sum
+		sourceColumn: Price Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Upper Inventory'
+		dataType: int64
+		formatString: 0
+		lineageTag: a2c53a13-d280-44f8-b37c-826b3d17337d
+		summarizeBy: sum
+		sourceColumn: Upper Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: b55b77b9-6f96-4375-88d3-95bb2d2f7aad
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Type'
+		dataType: string
+		lineageTag: 69d6f236-657a-459c-84c9-b498c98f0e87
+		summarizeBy: none
+		sourceColumn: Price Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: double
+		lineageTag: 4418b7d0-9816-4e81-9bc4-5ad15e0d38d1
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Number of Batches'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8633879e-2848-4805-a9fd-7d6ab9204cb0
+		summarizeBy: sum
+		sourceColumn: Number of Batches
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dead Apples'
+		dataType: int64
+		formatString: 0
+		lineageTag: 894c7fc7-fb4e-4ad3-8e89-9cc9652c829e
+		summarizeBy: sum
+		sourceColumn: Dead Apples
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Apple Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ad600d3-82c6-4e34-97d0-8e0820f951d1
+		summarizeBy: sum
+		sourceColumn: Apple Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Cost'
+		dataType: double
+		lineageTag: 81d49dde-ad61-4c0d-bc85-19c21bb33289
+		summarizeBy: sum
+		sourceColumn: Transaction Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Met Consumption'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2611f295-580e-4fdf-827b-96522d713b80
+		summarizeBy: sum
+		sourceColumn: Met Consumption
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unmet Consumption'
+		dataType: int64
+		formatString: 0
+		lineageTag: f6f43902-db14-46e7-8790-3c74b95df05f
+		summarizeBy: sum
+		sourceColumn: Unmet Consumption
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Remaining Inventory'
+		dataType: int64
+		formatString: 0
+		lineageTag: f981fc24-915a-463d-8a2b-2a3bfa22128b
+		summarizeBy: sum
+		sourceColumn: Remaining Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: string
+		lineageTag: 2ca8e740-b658-4511-a2b3-a9fbc80f0a7b
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Representative Daily' = m
+		mode: import
+		queryGroup: '40 Facts and Bridge'
+		source =
+				let
+				    Source = #"stg_Representative Daily",
+				    #"Merged Queries" = Table.NestedJoin(Source, {"Replication ID", "Price Threshold", "Upper Inventory"}, #"int_Simulation Run map", {"Replication ID", "Price Threshold", "Upper Inventory"}, "Dim Inventory Policy", JoinKind.LeftOuter),
+				    #"Expanded Dim Inventory Policy" = Table.ExpandTableColumn(#"Merged Queries", "Dim Inventory Policy", {"Simulation Run ID", "Inventory Policy ID"}, {"Simulation Run ID", "Inventory Policy ID"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Expanded Dim Inventory Policy",{"Simulation Run ID", "Inventory Policy ID", "Replication ID", "Price Threshold", "Upper Inventory", "Day", "Price Type", "Price", "Number of Batches", "Dead Apples", "Apple Count", "Transaction Cost", "Met Consumption", "Unmet Consumption", "Remaining Inventory"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

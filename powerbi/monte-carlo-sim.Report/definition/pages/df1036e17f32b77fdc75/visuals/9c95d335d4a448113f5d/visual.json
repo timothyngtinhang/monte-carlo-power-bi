@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "9c95d335d4a448113f5d",
+  "position": {
+    "x": 757.57188498402559,
+    "y": 92.012779552715656,
+    "z": 1000,
+    "height": 203.45047923322684,
+    "width": 494.82428115015972,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Simulation Summary"
+                    }
+                  },
+                  "Property": "Cost per Apple Eaten"
+                }
+              },
+              "queryRef": "Fact Simulation Summary.Cost per Apple Eaten",
+              "nativeQueryRef": "Sum of Cost per Apple Eaten",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Simulation Summary"
+                        }
+                      },
+                      "Property": "Cost per Apple Eaten"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Sum(Fact Simulation Summary.Cost per Apple Eaten)",
+              "nativeQueryRef": "Count of Cost per Apple Eaten"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Fact Simulation Summary"
+                      }
+                    },
+                    "Property": "Cost per Apple Eaten"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "xAxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'X-Axis Constant Line 1'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

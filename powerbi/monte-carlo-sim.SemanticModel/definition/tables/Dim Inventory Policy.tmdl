@@ -1,0 +1,44 @@
+table 'Dim Inventory Policy'
+	lineageTag: 4e27def4-734f-44b8-8f32-3cfe6155f185
+
+	column 'Inventory Policy ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 25665250-64c5-442c-8e49-95b1d5743528
+		summarizeBy: none
+		sourceColumn: Inventory Policy ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Threshold'
+		dataType: double
+		lineageTag: 4dcb359d-9f59-41ec-a5e9-721d0e4e0516
+		summarizeBy: none
+		sourceColumn: Price Threshold
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Upper Inventory'
+		dataType: int64
+		formatString: 0
+		lineageTag: 332edcb8-aee4-4549-9c01-7e94a9fdfb19
+		summarizeBy: none
+		sourceColumn: Upper Inventory
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Inventory Policy' = m
+		mode: import
+		queryGroup: '30 Dimensions'
+		source =
+				let
+				    Source = #"int_Inventory Policy map"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

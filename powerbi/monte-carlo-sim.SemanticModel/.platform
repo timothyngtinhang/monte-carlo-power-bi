@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "monte-carlo-sim"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0e277641-7b29-4a0c-a348-3512c40bcd92"
+  }
+}

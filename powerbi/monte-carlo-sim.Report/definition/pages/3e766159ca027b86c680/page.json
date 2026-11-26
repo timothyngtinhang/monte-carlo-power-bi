@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "3e766159ca027b86c680",
+  "displayName": "Simulation Summary",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "e2df7e79c9e810b56918",
+      "target": "e169f358212fbec6a435",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e2df7e79c9e810b56918",
+      "target": "ca3f0d40bd56105b12b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e169f358212fbec6a435",
+      "target": "e2df7e79c9e810b56918",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e169f358212fbec6a435",
+      "target": "ca3f0d40bd56105b12b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ca3f0d40bd56105b12b3",
+      "target": "e169f358212fbec6a435",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ca3f0d40bd56105b12b3",
+      "target": "e2df7e79c9e810b56918",
+      "type": "NoFilter"
+    }
+  ]
+}

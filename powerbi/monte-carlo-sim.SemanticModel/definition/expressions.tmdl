@@ -1,0 +1,160 @@
+expression folder_path = "\\Mac\Home\Downloads\data\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 1fc10bbb-eedf-42e3-82c1-04b503b64751
+	queryGroup: '00 Parameter'
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'stg_Bridge Representative Run' =
+		let
+		    Source = Parquet.Document(File.Contents(folder_path & "quantile_scenario_id_ref.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+		    #"Removed Columns" = Table.RemoveColumns(Source,{"__index_level_0__"}),
+		    Custom1 = Table.RenameColumns(#"Removed Columns",{{"price_threshold", "Price Threshold"},{"upper_inventory", "Upper Inventory"},{"quantile", "Quantile"},{"metric", "Metric"},{"replication_id", "Replication ID"},{"inventory_rule_id", "Policy ID"},{"run_id", "Run ID"}}, MissingField.Ignore),
+		    #"Renamed Columns" = Table.RenameColumns(Custom1,{{"Metric", "Metric Code"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 16b5c095-015c-48bb-b10e-d0298fd9f1cd
+	queryGroup: '10 Staging Renaming'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'stg_Representative Daily' = ```
+		let
+		    Source = Parquet.Document(File.Contents(folder_path & "selected_quantile_day_details.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+		    
+		    Renamed_Source = Table.RenameColumns(
+		        Source,
+		        {
+		            {"replication_id", "Replication ID"},
+		            {"price_threshold", "Price Threshold"},
+		            {"upper_inventory", "Upper Inventory"},
+		            {"day", "Day"},
+		            {"price_type", "Price Type"},
+		            {"price", "Price"},
+		            {"num_batch", "Number of Batches"},
+		            {"dead_apple", "Dead Apples"},
+		            {"apple_count", "Apple Count"},
+		            {"transaction_cost", "Transaction Cost"},
+		            {"met_consumption", "Met Consumption"},
+		            {"unmet_consumption", "Unmet Consumption"},
+		            {"remaining_inventory", "Remaining Inventory"}
+		        }
+		    )
+		in
+		    Renamed_Source
+		```
+	lineageTag: c02fdac4-4eec-4565-92d2-d69198106198
+	queryGroup: '10 Staging Renaming'
+
+expression 'stg_Fact Simulation Summary' =
+		let
+		    Source = Parquet.Document(
+		        File.Contents("\\Mac\Home\Downloads\data\summary_all_simulation_runs.parquet"),
+		        [
+		            Compression = null,
+		            LegacyColumnNameEncoding = false,
+		            MaxDepth = null
+		        ]
+		    ),
+		    #"Renamed Columns" = Table.RenameColumns(
+		        Source,
+		        {
+		            {"replication_id", "Replication ID"},
+		            {"price_threshold", "Price Threshold"},
+		            {"upper_inventory", "Upper Inventory"},
+		            {"num_batch", "Number of Batches"},
+		            {"apples_spoiled", "Apples Spoiled"},
+		            {"total_apple_purchased", "Total Apples Purchased"},
+		            {"total_buying_cost", "Total Buying Cost"},
+		            {"total_apple_eaten", "Total Apples Eaten"},
+		            {"unfulfilled_apple_demand", "Unfulfilled Apple Demand"},
+		            {"mean_inventory_level", "Mean Inventory Level"},
+		            {"last_inv", "Ending Inventory"},
+		            {"stockout_cost", "Stockout Cost"},
+		            {"holding_cost", "Holding Cost"},
+		            {"salvage_value", "Salvage Value"},
+		            {"net_total_cost", "Net Total Cost"},
+		            {"cost_per_eaten_apple", "Cost per Apple Eaten"},
+		            {"inventory_rule_id", "Policy ID"},
+		            {"run_id", "Run ID"}
+		        },
+		        MissingField.Ignore
+		    )
+		in
+		    #"Renamed Columns"
+	lineageTag: 12833c35-5b35-448d-acce-8d429103b675
+	queryGroup: '10 Staging Renaming'
+
+	annotation PBI_ResultType = Table
+
+expression 'int_Inventory Policy map' =
+		let
+		    Source = #"stg_Fact Simulation Summary",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"Price Threshold", "Upper Inventory"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+		    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 0, 1, Int64.Type),
+		    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "Price Threshold", "Upper Inventory"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "Inventory Policy ID"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: a80b4e37-6265-45ca-ba46-c3fd51b098bc
+	queryGroup: '20 Defining more IDs'
+
+expression 'int_Simulation Run map' =
+		let
+		    Source = #"stg_Fact Simulation Summary",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"Replication ID", "Price Threshold", "Upper Inventory"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"Upper Inventory", "Price Threshold"}, #"int_Inventory Policy map", {"Upper Inventory", "Price Threshold"}, "int_Inventory Policy map", JoinKind.LeftOuter),
+		    #"Expanded int_Inventory Policy map" = Table.ExpandTableColumn(#"Merged Queries", "int_Inventory Policy map", {"Inventory Policy ID"}, {"Inventory Policy ID"}),
+		    #"Added Custom" = Table.AddColumn(#"Expanded int_Inventory Policy map", "Custom", each "POL-"&Text.From([Inventory Policy ID])&"-REP-"&Text.From([Replication ID])),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Custom", "Simulation Run ID"}}),
+		    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Simulation Run ID", "Inventory Policy ID", "Replication ID", "Price Threshold", "Upper Inventory"})
+		in
+		    #"Reordered Columns"
+	lineageTag: d98f899c-5293-4acb-be87-ab61e469b1ae
+	queryGroup: '20 Defining more IDs'
+
+expression 'Dim Replication' =
+		let
+		    Source = #"int_Simulation Run map",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"Replication ID", "Price Threshold", "Upper Inventory"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+		in
+		    #"Removed Duplicates"
+	lineageTag: 3f52b3f2-5e2b-44a3-a783-f95c1d2214ef
+	queryGroup: Deprecated
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Quantile' =
+		let
+		  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMtAzVNJRCjQ0UIrVAfFMQTxTGM8SxLME8mIB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [quantile = _t, #"quantile description" = _t]),
+		    Custom1 = Table.RenameColumns(Source,{{"quantile", "Quantile"},{"quantile description", "Quantile Description"}}, MissingField.Ignore)
+		in
+		  Custom1
+	lineageTag: 4f325db0-eade-4169-8095-cb44d0208fb6
+	queryGroup: Deprecated
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Metric' =
+		let
+		    Source = #"Dim Representative Criterion",
+		  #"Removed other columns" = Table.SelectColumns(Source, {"Metric Name"}),
+		  #"Removed duplicates" = Table.Distinct(#"Removed other columns", {"Metric Name"})
+		    in
+		#"Removed duplicates"
+	lineageTag: 27defbdd-bd11-41cb-8d0b-c8d36f394532
+	queryGroup: Deprecated
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

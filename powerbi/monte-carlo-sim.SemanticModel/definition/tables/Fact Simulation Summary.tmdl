@@ -1,0 +1,187 @@
+table 'Fact Simulation Summary'
+	lineageTag: a6133f1e-2c87-4b20-a4b9-b05c44193896
+
+	column 'Simulation Run ID'
+		dataType: string
+		lineageTag: 0d8ed0a3-c7ac-48c9-b572-d69f7143e5d8
+		summarizeBy: none
+		sourceColumn: Simulation Run ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Policy ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d849e4f-29b7-4232-9a5f-251d9ee3a7fa
+		summarizeBy: none
+		sourceColumn: Inventory Policy ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Replication ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a34fb11-5ac5-4235-9daa-daa5192b7f81
+		summarizeBy: count
+		sourceColumn: Replication ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Threshold'
+		dataType: double
+		lineageTag: c234a8cc-a0c4-4f8a-8559-79524292d896
+		summarizeBy: sum
+		sourceColumn: Price Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Upper Inventory'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c453635-8d36-4a85-9c3c-1abb84eb09c6
+		summarizeBy: sum
+		sourceColumn: Upper Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Batches'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb977de1-b676-48f1-8d53-88031880a55c
+		summarizeBy: sum
+		sourceColumn: Number of Batches
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Apples Purchased'
+		dataType: int64
+		formatString: 0
+		lineageTag: e8826503-315b-4f71-811a-8a9ffdf61389
+		summarizeBy: sum
+		sourceColumn: Total Apples Purchased
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Buying Cost'
+		dataType: double
+		lineageTag: dbfff45f-d8e0-49ce-877d-8b2c86a61ba0
+		summarizeBy: sum
+		sourceColumn: Total Buying Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Apples Eaten'
+		dataType: int64
+		formatString: 0
+		lineageTag: 422aeaab-bc78-4155-ad0a-2c9e314aac8d
+		summarizeBy: sum
+		sourceColumn: Total Apples Eaten
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mean Inventory Level'
+		dataType: double
+		lineageTag: 223bddfa-7828-459f-bd3a-b49a99fb77f5
+		summarizeBy: sum
+		sourceColumn: Mean Inventory Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ending Inventory'
+		dataType: int64
+		formatString: 0
+		lineageTag: a824d1f4-44aa-4e05-83be-0bcc26bf1aac
+		summarizeBy: sum
+		sourceColumn: Ending Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stockout Cost'
+		dataType: double
+		lineageTag: 4dbfc237-f156-479a-b973-0994d3374658
+		summarizeBy: sum
+		sourceColumn: Stockout Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Holding Cost'
+		dataType: double
+		lineageTag: db928954-f81a-49f6-a992-46b801aaabed
+		summarizeBy: sum
+		sourceColumn: Holding Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Salvage Value'
+		dataType: double
+		lineageTag: 401a7088-966d-4015-bb77-0c19e65e88f2
+		summarizeBy: sum
+		sourceColumn: Salvage Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Total Cost'
+		dataType: double
+		lineageTag: 007dff20-ebd4-420e-b767-3c3c1b8170e2
+		summarizeBy: sum
+		sourceColumn: Net Total Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Apples Spoiled'
+		dataType: int64
+		formatString: 0
+		lineageTag: f123c006-1d24-42fd-8a09-5f50a2c72dbf
+		summarizeBy: sum
+		sourceColumn: Apples Spoiled
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unfulfilled Apple Demand'
+		dataType: int64
+		formatString: 0
+		lineageTag: f98f9253-39a9-4709-8fe3-08e1abcc9034
+		summarizeBy: sum
+		sourceColumn: Unfulfilled Apple Demand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost per Apple Eaten'
+		dataType: double
+		lineageTag: 27b1ee2c-f761-4eb2-a8db-a876a0d07dbc
+		summarizeBy: sum
+		sourceColumn: Cost per Apple Eaten
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Simulation Summary' = m
+		mode: import
+		queryGroup: '40 Facts and Bridge'
+		source =
+				let
+				    Source = #"stg_Fact Simulation Summary",
+				    #"Merged Queries" = Table.NestedJoin(Source, {"Replication ID", "Upper Inventory", "Price Threshold"}, #"int_Simulation Run map", {"Replication ID", "Upper Inventory", "Price Threshold"}, "int_Simulation Run map", JoinKind.LeftOuter),
+				    #"Expanded int_Simulation Run map" = Table.ExpandTableColumn(#"Merged Queries", "int_Simulation Run map", {"Simulation Run ID", "Inventory Policy ID"}, {"Simulation Run ID", "Inventory Policy ID"})
+				in
+				    #"Expanded int_Simulation Run map"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

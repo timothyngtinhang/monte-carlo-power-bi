@@ -1,0 +1,16 @@
+createOrReplace
+
+	ref table 'Fact Simulation Summary'
+
+		partition 'Fact Simulation Summary' = m
+			mode: import
+			queryGroup: '40 Facts and Bridge'
+			source =
+					let
+					    Source = #"stg_Fact Simulation Summary",
+					    #"Merged Queries" = Table.NestedJoin(Source, {"Replication ID", "Upper Inventory", "Price Threshold"}, #"int_Simulation Run map", {"Replication ID", "Upper Inventory", "Price Threshold"}, "int_Simulation Run map", JoinKind.LeftOuter),
+					    #"Expanded int_Simulation Run map" = Table.ExpandTableColumn(#"Merged Queries", "int_Simulation Run map", {"Simulation Run ID", "Inventory Policy ID"}, {"Simulation Run ID", "Inventory Policy ID"}),
+					    #"Reordered Columns" = Table.ReorderColumns(#"Expanded int_Simulation Run map",{"Simulation Run ID", "Inventory Policy ID", "Replication ID", "Price Threshold", "Upper Inventory", "Number of Batches", "Total Spoilage", "Total Apples Purchased", "Total Buying Cost", "Total Apples Eaten", "Total Apples Stocked Out", "Mean Inventory Level", "Ending Inventory", "Stockout Cost", "Holding Cost", "Salvage Value", "Net Total Cost", "Cost per Apple Eaten"})
+					in
+					    #"Reordered Columns"
+

@@ -1,0 +1,46 @@
+table 'Bridge Representative Run'
+	lineageTag: 225a7913-98f7-4327-94c0-30440eeda548
+
+	column 'Simulation Run ID'
+		dataType: string
+		lineageTag: 7fb4da3c-456f-4cd1-b97d-2eca5460dc6d
+		summarizeBy: none
+		sourceColumn: Simulation Run ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Representative Criterion ID'
+		dataType: string
+		lineageTag: b1a9bbe9-5cfd-487d-b531-e60fa79d22f3
+		summarizeBy: none
+		sourceColumn: Representative Criterion ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Policy ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c080c86-700a-4314-a41b-c3e91d3f86b5
+		summarizeBy: none
+		sourceColumn: Inventory Policy ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bridge Representative Run' = m
+		mode: import
+		queryGroup: '40 Facts and Bridge'
+		source =
+				let
+				    Source = #"stg_Bridge Representative Run",
+				    #"Merged Queries" = Table.NestedJoin(Source, {"Price Threshold", "Upper Inventory", "Replication ID"}, #"int_Simulation Run map", {"Price Threshold", "Upper Inventory", "Replication ID"}, "int_Simulation Run map", JoinKind.LeftOuter),
+				    #"Expanded int_Simulation Run map" = Table.ExpandTableColumn(#"Merged Queries", "int_Simulation Run map", {"Simulation Run ID", "Inventory Policy ID"}, {"Simulation Run ID", "Inventory Policy ID"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded int_Simulation Run map", {"Metric Code", "Quantile"}, #"Dim Representative Criterion", {"Metric Code", "Quantile"}, "Dim Representative Criterion", JoinKind.LeftOuter),
+				    #"Expanded Dim Representative Criterion" = Table.ExpandTableColumn(#"Merged Queries1", "Dim Representative Criterion", {"Representative Criterion ID"}, {"Representative Criterion ID"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded Dim Representative Criterion",{"Simulation Run ID", "Inventory Policy ID", "Representative Criterion ID"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

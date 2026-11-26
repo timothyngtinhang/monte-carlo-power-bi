@@ -1,0 +1,134 @@
+table _Measures
+	lineageTag: 6ddedfa6-1e02-429a-bac3-e05fc42906a6
+
+	measure 'Cost P10' = PERCENTILE.INC('Fact Simulation Summary'[Cost per Apple Eaten], 0.1)
+		displayFolder: Representative Quantile
+		lineageTag: 86708651-cff9-44b2-b99d-c9b4cf4dc82b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost P50' = PERCENTILE.INC('Fact Simulation Summary'[Cost per Apple Eaten], 0.5)
+		displayFolder: Representative Quantile
+		lineageTag: 61895807-3c45-4992-b82a-ca390f0b39bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost P90' = PERCENTILE.INC('Fact Simulation Summary'[Cost per Apple Eaten], 0.9)
+		displayFolder: Representative Quantile
+		lineageTag: 8d615a5f-b196-4a45-a5ee-7d91ed6f8215
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Spoilage P50' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.5)
+		displayFolder: Representative Quantile
+		lineageTag: 8e2c2432-01df-4433-917b-a8ebb27914fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Spoilage P10' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.1)
+		displayFolder: Representative Quantile
+		lineageTag: b450b99f-a954-4272-9464-4d551396e350
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stockout P50' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.5)
+		displayFolder: Representative Quantile
+		lineageTag: 864bca55-4cbf-461b-87dc-d5a1187b9f06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Spoilage P90' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.9)
+		displayFolder: Representative Quantile
+		lineageTag: 9955a624-1c16-4cd5-b741-866163ea14ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stockout P10' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.1)
+		displayFolder: Representative Quantile
+		lineageTag: 1490905b-8612-4ab8-a0b1-392e1bedca0f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stockout P90' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.9)
+		displayFolder: Representative Quantile
+		lineageTag: 4795ff97-66d7-40ea-bedc-92a1b60c4a2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Price Threshold' = SELECTEDVALUE('Dim Inventory Policy'[Price Threshold])
+		displayFolder: Drillthrough measure
+		lineageTag: 8e593e71-9794-45a3-81ef-8e3a1b40c69c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Upper Inventory' = SELECTEDVALUE('Dim Inventory Policy'[Upper Inventory])
+		formatString: 0
+		displayFolder: Drillthrough measure
+		lineageTag: 136e0052-cb9f-42d6-97a3-2d85c1d82494
+
+	measure 'Representative Result' = ```
+			
+			VAR selected_percentile = 
+			    SELECTEDVALUE('Dim Representative Criterion'[Quantile])
+			VAR selected_metric = 
+			    SELECTEDVALUE('Dim Representative Criterion'[Metric Code])
+			RETURN
+			    SWITCH(selected_metric,
+			    "unfulfilled_apple_demand", PERCENTILE.INC('Fact Simulation Summary'[Unfulfilled Apple Demand], selected_percentile),
+			    "apples_spoiled", PERCENTILE.INC('Fact Simulation Summary'[Apples Spoiled], selected_percentile) ,
+			    "cost_per_eaten_apple", PERCENTILE.INC('Fact Simulation Summary'[Cost per Apple Eaten], selected_percentile))
+			```
+		lineageTag: b0044bd1-4cd1-4f92-89ec-2bebd05e8fc7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Percentile' = SELECTEDVALUE('Dim Representative Criterion'[Percentile Name])
+		lineageTag: 30764011-65de-40e6-b860-ad77c4fa3578
+
+	measure 'Selected Metric' = SELECTEDVALUE('Dim Representative Criterion'[Metric Name])
+		displayFolder: Drillthrough measure
+		lineageTag: 67f27464-90d4-4712-a743-3b1efec797eb
+
+	measure 'Selected Simulation Run' =
+			
+			SELECTEDVALUE(
+			    'Bridge Representative Run'[Simulation Run ID]
+			)
+		lineageTag: 24b7c988-f61a-4ad1-999e-7e72f5270906
+
+	measure 'Selected Metric Value' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE('Dim Representative Criterion'[Metric Code]), 
+			    "cost_per_eaten_apple", AVERAGE('Fact Simulation Summary'[Cost per Apple Eaten]),
+			    "unfulfilled_apple_demand", AVERAGE('Fact Simulation Summary'[Unfulfilled Apple Demand]),
+			    "apples_spoiled", AVERAGE('Fact Simulation Summary'[Apples Spoiled])
+			)    
+			
+			```
+		lineageTag: 9d18745e-b5da-4f16-8437-da4fab6fc74a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 29d2b20d-d857-4117-ba06-75a5217ce529
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    Custom1 = Source,
+				    Custom2 = Custom1
+				in
+				  Custom2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

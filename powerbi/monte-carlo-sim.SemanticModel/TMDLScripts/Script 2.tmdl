@@ -1,0 +1,138 @@
+createOrReplace
+
+	table 'Dim Representative Criterion'
+		lineageTag: 1362fc41-64bc-4833-9e23-a4bb90d91f40
+
+		column 'Metric Code'
+			dataType: string
+			lineageTag: ab229a5f-5163-4cc4-b7bf-7db3a5a4feb5
+			summarizeBy: none
+			sourceColumn: Metric Code
+
+			annotation SummarizationSetBy = Automatic
+
+		column Quantile
+			dataType: double
+			lineageTag: eccaaf3a-81b8-4c73-83b6-aa1b93133b88
+			summarizeBy: none
+			sourceColumn: Quantile
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column 'Metric Name'
+			dataType: string
+			lineageTag: 37fb6505-82be-4a71-9a6a-8bea460728e8
+			summarizeBy: none
+			sourceColumn: Metric Name
+			sortByColumn: 'Metric Sort'
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Quantile Name'
+			dataType: string
+			lineageTag: 80a182d2-99eb-47e3-9e96-2a6b244b2b52
+			summarizeBy: none
+			sourceColumn: Quantile Name
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Representative Criterion ID'
+			dataType: string
+			lineageTag: 6591cc50-f6f9-4a91-8d99-d719f4ba074d
+			summarizeBy: none
+			sourceColumn: Representative Criterion ID
+			sortByColumn: 'Sort Order'
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Sort Order'
+			dataType: int64
+			formatString: 0
+			lineageTag: 84af86ca-51f2-42e0-8c23-fc8e8b44a374
+			summarizeBy: none
+			sourceColumn: Sort Order
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Representative Case' = ```
+				
+				VAR quantile_word = switch(
+				    'Dim Representative Criterion'[Quantile Name], 
+				    "P10", "10th Percentile",
+				    "P50", "Median",
+				    "P90", "90th Percentile")
+				    RETURN
+				        'Dim Representative Criterion'[Metric Name] & " . " & quantile_word
+				```
+			lineageTag: e14a537c-e5d0-44e6-bf32-882203c9ead0
+			summarizeBy: none
+			sortByColumn: 'Sort Order'
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Percentile Name' =
+				
+				SWITCH(
+				    'Dim Representative Criterion'[Quantile],
+				    0.1, "10th Percentile",
+				    0.5, "Median",
+				    0.9, "90th Percentile",
+				    FORMAT('Dim Representative Criterion'[Quantile], "0%")
+				)
+			lineageTag: f3d46bdf-449f-4d82-9a73-e325c9212608
+			summarizeBy: none
+			sortByColumn: Quantile
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Metric Sort' =
+				
+				SWITCH(
+				    'Dim Representative Criterion'[Metric Code],
+				    "total_cost_per_eaten_apple", 1,
+				    "total_apple_stockout", 2,
+				    "total_spoilage", 3,
+				    99
+				)
+			formatString: 0
+			lineageTag: 9102f3ff-968f-488f-9d8e-b6dcbb84b3e4
+			summarizeBy: none
+
+			annotation SummarizationSetBy = Automatic
+
+		partition 'Dim Representative Criterion' = m
+			mode: import
+			queryGroup: '30 Dimensions'
+			source =
+					let
+					  Source = #"stg_Bridge Representative Run",
+					    #"Removed Other Columns" = Table.SelectColumns(Source,{"Metric Code", "Quantile"}),
+					    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+					    #"Added Metric Name" = Table.AddColumn(#"Removed Duplicates", "Metric Name", each Text.Proper(
+					    Text.Replace([Metric Code], "_", " "))),
+					    #"Added Quantile Name" = Table.AddColumn(#"Added Metric Name", "Quantile Name", each "P"&Number.ToText(
+					    Number.Round([Quantile] * 100),
+					    "0"
+					    )),
+					    #"Added Custom" = Table.AddColumn(#"Added Quantile Name", "Representative Criterion ID", each [Quantile Name]&" - "&[Metric Name]),
+					    #"Added Index" = Table.AddIndexColumn(#"Added Custom", "Index", 0, 1, Int64.Type),
+					    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "Sort Order"}})
+					in
+					    #"Renamed Columns"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+
