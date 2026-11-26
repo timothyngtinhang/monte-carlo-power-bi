@@ -170,6 +170,18 @@ table 'Fact Simulation Summary'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column 'Cost per Apple Eaten Bin Center' = IF(ISBLANK([Cost per Apple Eaten]), BLANK(), INT([Cost per Apple Eaten] * 4) / 4 + 0.125)
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5f90f46b-f97a-4907-9e7a-2b259c8cbc02
+		summarizeBy: none
+
+	column 'Annual Spoilage Bin Center' = IF(ISBLANK([Apples Spoiled]), BLANK(), INT([Apples Spoiled] / 5) * 5 + 2)
+		dataType: int64
+		formatString: 0
+		lineageTag: 70c806ba-3b68-46a9-8b9f-dc9b3cc14788
+		summarizeBy: none
+
 	partition 'Fact Simulation Summary' = m
 		mode: import
 		queryGroup: '40 Facts and Bridge'

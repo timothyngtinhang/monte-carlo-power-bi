@@ -23,11 +23,11 @@
                       "Entity": "Fact Simulation Summary"
                     }
                   },
-                  "Property": "Apples Spoiled"
+                  "Property": "Annual Spoilage Bin Center"
                 }
               },
-              "queryRef": "Fact Simulation Summary.Apples Spoiled",
-              "nativeQueryRef": "Sum of Apples Spoiled",
+              "queryRef": "Fact Simulation Summary.Annual Spoilage Bin Center",
+              "nativeQueryRef": "Annual Spoilage Bin Center",
               "active": true
             }
           ]
@@ -60,24 +60,18 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Fact Simulation Summary"
-                      }
-                    },
-                    "Property": "Apples Spoiled"
+                  "SourceRef": {
+                    "Entity": "Fact Simulation Summary"
                   }
                 },
-                "Function": 5
+                "Property": "Annual Spoilage Bin Center"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -121,9 +115,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 9,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#00675E'"
                     }
                   }
                 }
@@ -140,6 +133,34 @@
               "expr": {
                 "Literal": {
                   "Value": "2D"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }
@@ -168,9 +189,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 9,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#00675E'"
                     }
                   }
                 }
@@ -253,9 +273,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 9,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#00675E'"
                     }
                   }
                 }
@@ -319,10 +338,17 @@
       "categoryAxis": [
         {
           "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Annual Spoilage'"
+                  "Value": "'Apples spoiled (5-apple bins)'"
                 }
               }
             }
@@ -335,7 +361,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Simulation Runs'"
+                  "Value": "'Simulation runs'"
                 }
               }
             }
@@ -347,10 +373,17 @@
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Distribution of Annual Spoilage'"
+                  "Value": "'Distribution of annual spoilage'"
                 }
               }
             }

@@ -50,6 +50,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "example-price-path265609739524158.png",
+          "path": "example-price-path265609739524158.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
