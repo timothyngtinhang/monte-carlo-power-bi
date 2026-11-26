@@ -1,4 +1,4 @@
-expression folder_path = "\\Mac\Home\Downloads\data\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+expression folder_path = "\\Mac\Github\monte-carlo-power-bi\data\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
 	lineageTag: 1fc10bbb-eedf-42e3-82c1-04b503b64751
 	queryGroup: '00 Parameter'
 
@@ -52,7 +52,7 @@ expression 'stg_Representative Daily' = ```
 expression 'stg_Fact Simulation Summary' =
 		let
 		    Source = Parquet.Document(
-		        File.Contents("\\Mac\Home\Downloads\data\summary_all_simulation_runs.parquet"),
+		        File.Contents(folder_path & "summary_all_simulation_runs.parquet"),
 		        [
 		            Compression = null,
 		            LegacyColumnNameEncoding = false,

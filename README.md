@@ -11,4 +11,4 @@ pip install -r requirements.txt
 python build_powerbi_data.py
 ```
 
-Running the builder replaces the datasets. Report data paths still point to the original Downloads folder; updating them is pending.
+Running the builder replaces the datasets. Before refreshing on another machine, set the Power Query parameter `folder_path` to the full path to `data/` with a trailing backslash.

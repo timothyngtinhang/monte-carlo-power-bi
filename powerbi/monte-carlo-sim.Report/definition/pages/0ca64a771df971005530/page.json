@@ -120,7 +120,7 @@
                 "Entity": "Fact Representative Daily"
               }
             },
-            "Property": "price_threshold"
+            "Property": "Price Threshold"
           }
         },
         "type": "Advanced",

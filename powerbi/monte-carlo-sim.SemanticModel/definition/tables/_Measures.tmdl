@@ -19,37 +19,37 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Spoilage P50' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.5)
+	measure 'Spoilage P50' = PERCENTILE.INC('Fact Simulation Summary'[Apples Spoiled], 0.5)
 		displayFolder: Representative Quantile
 		lineageTag: 8e2c2432-01df-4433-917b-a8ebb27914fe
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Spoilage P10' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.1)
+	measure 'Spoilage P10' = PERCENTILE.INC('Fact Simulation Summary'[Apples Spoiled], 0.1)
 		displayFolder: Representative Quantile
 		lineageTag: b450b99f-a954-4272-9464-4d551396e350
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Stockout P50' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.5)
+	measure 'Stockout P50' = PERCENTILE.INC('Fact Simulation Summary'[Unfulfilled Apple Demand], 0.5)
 		displayFolder: Representative Quantile
 		lineageTag: 864bca55-4cbf-461b-87dc-d5a1187b9f06
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Spoilage P90' = PERCENTILE.INC('Fact Simulation Summary'[Total Spoilage], 0.9)
+	measure 'Spoilage P90' = PERCENTILE.INC('Fact Simulation Summary'[Apples Spoiled], 0.9)
 		displayFolder: Representative Quantile
 		lineageTag: 9955a624-1c16-4cd5-b741-866163ea14ce
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Stockout P10' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.1)
+	measure 'Stockout P10' = PERCENTILE.INC('Fact Simulation Summary'[Unfulfilled Apple Demand], 0.1)
 		displayFolder: Representative Quantile
 		lineageTag: 1490905b-8612-4ab8-a0b1-392e1bedca0f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Stockout P90' = PERCENTILE.INC('Fact Simulation Summary'[Total Apples Stocked Out], 0.9)
+	measure 'Stockout P90' = PERCENTILE.INC('Fact Simulation Summary'[Unfulfilled Apple Demand], 0.9)
 		displayFolder: Representative Quantile
 		lineageTag: 4795ff97-66d7-40ea-bedc-92a1b60c4a2f
 

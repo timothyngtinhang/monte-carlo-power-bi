@@ -23,11 +23,11 @@
                       "Entity": "Fact Simulation Summary"
                     }
                   },
-                  "Property": "Total Apples Stocked Out"
+                  "Property": "Unfulfilled Apple Demand"
                 }
               },
-              "queryRef": "Fact Simulation Summary.Total Apples Stocked Out",
-              "nativeQueryRef": "Sum of Total Apples Stocked Out",
+              "queryRef": "Fact Simulation Summary.Unfulfilled Apple Demand",
+              "nativeQueryRef": "Sum of Unfulfilled Apple Demand",
               "active": true
             }
           ]
@@ -44,14 +44,14 @@
                           "Entity": "Fact Simulation Summary"
                         }
                       },
-                      "Property": "Total Apples Stocked Out"
+                      "Property": "Unfulfilled Apple Demand"
                     }
                   },
                   "Function": 5
                 }
               },
-              "queryRef": "Sum(Fact Simulation Summary.Total Apples Stocked Out)",
-              "nativeQueryRef": "Count of Total Apples Stocked Out"
+              "queryRef": "Sum(Fact Simulation Summary.Unfulfilled Apple Demand)",
+              "nativeQueryRef": "Count of Unfulfilled Apple Demand"
             }
           ]
         }
@@ -68,7 +68,7 @@
                         "Entity": "Fact Simulation Summary"
                       }
                     },
-                    "Property": "Total Apples Stocked Out"
+                    "Property": "Unfulfilled Apple Demand"
                   }
                 },
                 "Function": 5

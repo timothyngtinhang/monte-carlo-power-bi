@@ -63,14 +63,14 @@
                           "Entity": "Fact Simulation Summary"
                         }
                       },
-                      "Property": "Total Spoilage"
+                      "Property": "Apples Spoiled"
                     }
                   },
                   "Function": 1
                 }
               },
-              "queryRef": "Sum(Fact Simulation Summary.Total Spoilage)",
-              "nativeQueryRef": "Average of Total Spoilage"
+              "queryRef": "Sum(Fact Simulation Summary.Apples Spoiled)",
+              "nativeQueryRef": "Average of Apples Spoiled"
             }
           ]
         }
@@ -94,7 +94,7 @@
                                   "Entity": "Fact Simulation Summary"
                                 }
                               },
-                              "Property": "Total Spoilage"
+                              "Property": "Apples Spoiled"
                             }
                           },
                           "Function": 1
@@ -151,7 +151,7 @@
                 }
               }
             ],
-            "metadata": "Sum(Fact Simulation Summary.Total Spoilage)"
+            "metadata": "Sum(Fact Simulation Summary.Apples Spoiled)"
           }
         }
       ]
