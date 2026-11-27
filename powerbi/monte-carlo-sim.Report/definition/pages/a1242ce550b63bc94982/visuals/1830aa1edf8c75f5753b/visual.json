@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "1830aa1edf8c75f5753b",
   "position": {
     "x": 56,
     "y": 267,
     "z": 5000,
-    "width": 437,
     "height": 120,
+    "width": 437,
     "tabOrder": 5000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "What changes",
+                    "value": "What policy?",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#132C33",
-                      "fontWeight": "bold"
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -32,23 +32,45 @@
               {
                 "textRuns": [
                   {
-                    "value": "20 price thresholds decide when to stock up.",
+                    "value": "When the price is at or below the ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#132C33"
+                      "color": "#132c33"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "Five inventory limits set how much to keep.",
+                    "value": "price threshold",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#132c33"
+                    }
+                  },
+                  {
+                    "value": ", buy as many full batches of four apples as you can without exceeding the ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#132C33"
+                      "color": "#132c33"
+                    }
+                  },
+                  {
+                    "value": "inventory target",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#132c33"
+                    }
+                  },
+                  {
+                    "value": ".",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#132c33"
                     }
                   }
                 ]

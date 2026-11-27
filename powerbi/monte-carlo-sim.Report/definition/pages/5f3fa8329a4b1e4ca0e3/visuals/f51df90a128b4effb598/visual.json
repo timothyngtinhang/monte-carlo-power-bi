@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "f51df90a128b4effb598",
+  "position": {
+    "x": 530,
+    "y": 230,
+    "z": 5000,
+    "width": 700,
+    "height": 350,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "policy-takeaway-p90-restocks.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'A high-cost run from day 25 to day 53. Batch prices stay above the 28.00 threshold, inventory runs down, and three emergency restocks occur on days 37, 41 and 44.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "c90258d7d490bb04bd09",
+  "name": "6da2c59dc0b24c3fb323",
   "position": {
-    "x": 746.27027027027032,
-    "y": 54.486486486486491,
-    "z": 6000,
-    "height": 67.849133537206939,
-    "width": 326.19775739041796,
-    "tabOrder": 6000
+    "x": 529.72462627852087,
+    "y": 133.94177812745869,
+    "z": 4000,
+    "height": 96.679779701022824,
+    "width": 702.94256490952012,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Expected Annual Spoilage",
+                    "value": "Why emergency restocks happen",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "19pt",
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -30,9 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Average units over 365 days · Lower is better",
+                    "value": "Representative run near P90 cost for the 28.00 policy",
                     "textStyle": {
-                      "fontSize": "12pt"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#455c64"
                     }
                   }
                 ]

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "94a8581455850d455e2a",
   "position": {
     "x": 56,
     "y": 570,
     "z": 9000,
-    "width": 437,
     "height": 54,
+    "width": 437,
     "tabOrder": 9000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "Each policy faces the same scenarios.",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#00675E",
-                      "fontWeight": "bold"
+                      "color": "#00675e"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#4B6268"
+                      "color": "#4b6268"
                     }
                   }
                 ]

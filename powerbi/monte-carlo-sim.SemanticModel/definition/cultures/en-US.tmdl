@@ -2541,6 +2541,16 @@ cultureInfo en-US
 			            "State": "Generated",
 			            "Weight": 0.97
 			          }
+			        },
+			        {
+			          "Median": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -2578,6 +2588,16 @@ cultureInfo en-US
 			        {
 			          "stockout P50": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Median": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -2617,6 +2637,16 @@ cultureInfo en-US
 			          "stockout P10": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "P10": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -2632,6 +2662,16 @@ cultureInfo en-US
 			        {
 			          "stockout P90": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "P90": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -7057,9 +7097,679 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "entity__measure.selected_metric_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Selected Metric Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "selected metric value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "value": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "metric value": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "selected metric assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "metric assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "selected metric worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "selected metric price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "selected metric cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "selected metric charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "selected metric rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "metric worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "metric price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary.apple_spoiled": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact Simulation Summary",
+			          "ConceptualProperty": "Apples Spoiled"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "apple spoiled": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary.unfulfilled_apple_demand": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact Simulation Summary",
+			          "ConceptualProperty": "Unfulfilled Apple Demand"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "unfulfilled apple demand": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "demand": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "apple demand": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "unfulfilled apple ultimatum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "unfulfilled apple plea": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "apple ultimatum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "apple plea": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "unfulfilled apple request": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "unfulfilled apple call": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "unfulfilled apple claim": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "unfulfilled apple petition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "unfulfilled apple mandate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "ultimatum": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary.cost_per_apple_eaten": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact Simulation Summary",
+			          "ConceptualProperty": "Cost per Apple Eaten"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cost per apple eaten": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "price per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "charge per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "rate per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "fee per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "total per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "expenditure per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "budget per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.474
+			          }
+			        },
+			        {
+			          "amount per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.474
+			          }
+			        },
+			        {
+			          "outlay per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.474
+			          }
+			        },
+			        {
+			          "expense per apple eaten": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.474
+			          }
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary.cost_per_apple_eaten_bin_center": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact Simulation Summary",
+			          "ConceptualProperty": "Cost per Apple Eaten Bin Center"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cost per apple eaten bin center": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary.annual_spoilage_bin_center": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact Simulation Summary",
+			          "ConceptualProperty": "Annual Spoilage Bin Center"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "annual spoilage bin center": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "center": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "bin center": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "spoilage bin center": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "annual spoilage bin midpoint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "annual spoilage bin epicenter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "spoilage bin midpoint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "spoilage bin epicenter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bin midpoint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "bin epicenter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "annual spoilage bin middle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "annual spoilage bin focus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "spoilage bin middle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "spoilage bin focus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "fact_simulation_summary_has_entity__measure_selected_metric_value": {
+			      "Binding": {
+			        "ConceptualEntity": "Fact Simulation Summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_simulation_summary": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary"
+			          }
+			        },
+			        "entity__measure.selected_metric_value": {
+			          "Target": {
+			            "Entity": "entity__measure.selected_metric_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_simulation_summary"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.selected_metric_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_simulation_summaries_have_selected_metric_value"
+			        }
+			      ]
+			    },
+			    "dim_representative_criterion_has_entity__measure_selected_metric_value": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim Representative Criterion"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_representative_criterion": {
+			          "Target": {
+			            "Entity": "dim_representative_criterion"
+			          }
+			        },
+			        "entity__measure.selected_metric_value": {
+			          "Target": {
+			            "Entity": "entity__measure.selected_metric_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_representative_criterion"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.selected_metric_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_representative_criteria_have_selected_metric_value"
+			        }
+			      ]
+			    },
+			    "dim_representative_criterion_has_metric_sort": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim Representative Criterion"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_representative_criterion": {
+			          "Target": {
+			            "Entity": "dim_representative_criterion"
+			          }
+			        },
+			        "dim_representative_criterion.metric_sort": {
+			          "Target": {
+			            "Entity": "dim_representative_criterion.metric_sort"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_representative_criterion"
+			            },
+			            "Object": {
+			              "Role": "dim_representative_criterion.metric_sort"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_representative_criteria_have_metric_sorts"
+			        }
+			      ]
+			    },
+			    "dim_representative_criterion_has_percentile_name": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim Representative Criterion"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_representative_criterion": {
+			          "Target": {
+			            "Entity": "dim_representative_criterion"
+			          }
+			        },
+			        "dim_representative_criterion.percentile_name": {
+			          "Target": {
+			            "Entity": "dim_representative_criterion.percentile_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_representative_criterion"
+			            },
+			            "Object": {
+			              "Role": "dim_representative_criterion.percentile_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_representative_criteria_have_percentile_names"
+			        }
+			      ]
+			    },
 			    "dim_representative_criterion_has_representative_case": {
 			      "Binding": {
 			        "ConceptualEntity": "Dim Representative Criterion"
@@ -7301,72 +8011,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "dim_representative_criteria_have_metric_codes"
-			        }
-			      ]
-			    },
-			    "fact_simulation_summary_has_cost_per_apple_eaten_bins": {
-			      "Binding": {
-			        "ConceptualEntity": "Fact Simulation Summary"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_simulation_summary": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary"
-			          }
-			        },
-			        "fact_simulation_summary.cost_per_apple_eaten_bins": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary.cost_per_apple_eaten_bins"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_simulation_summary"
-			            },
-			            "Object": {
-			              "Role": "fact_simulation_summary.cost_per_apple_eaten_bins"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_simulation_summaries_have_cost_per_apple_eaten_bins"
-			        }
-			      ]
-			    },
-			    "fact_simulation_summary_has_cost_per_apple_eaten": {
-			      "Binding": {
-			        "ConceptualEntity": "Fact Simulation Summary"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_simulation_summary": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary"
-			          }
-			        },
-			        "fact_simulation_summary.cost_per_apple_eaten": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary.cost_per_apple_eaten"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_simulation_summary"
-			            },
-			            "Object": {
-			              "Role": "fact_simulation_summary.cost_per_apple_eaten"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_simulation_summaries_have_cost_per_apple_eaten"
 			        }
 			      ]
 			    },
@@ -7622,39 +8266,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "fact_simulation_summary_has_total_apple_stocked_out": {
-			      "Binding": {
-			        "ConceptualEntity": "Fact Simulation Summary"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_simulation_summary": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary"
-			          }
-			        },
-			        "fact_simulation_summary.total_apple_stocked_out": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary.total_apple_stocked_out"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_simulation_summary"
-			            },
-			            "Object": {
-			              "Role": "fact_simulation_summary.total_apple_stocked_out"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_simulation_summaries_have_total_apple_stocked_out"
-			        }
-			      ]
-			    },
 			    "fact_simulation_summary_has_total_apple_eaten": {
 			      "Binding": {
 			        "ConceptualEntity": "Fact Simulation Summary"
@@ -7778,39 +8389,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "fact_simulation_summaries_have_total_apple_purchased"
-			        }
-			      ]
-			    },
-			    "fact_simulation_summary_has_total_spoilage": {
-			      "Binding": {
-			        "ConceptualEntity": "Fact Simulation Summary"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fact_simulation_summary": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary"
-			          }
-			        },
-			        "fact_simulation_summary.total_spoilage": {
-			          "Target": {
-			            "Entity": "fact_simulation_summary.total_spoilage"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fact_simulation_summary"
-			            },
-			            "Object": {
-			              "Role": "fact_simulation_summary.total_spoilage"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fact_simulation_summaries_have_total_spoilages"
 			        }
 			      ]
 			    },
@@ -9300,20 +9878,20 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "dim_representative_criterion_has_percentile_name": {
+			    "fact_simulation_summary_has_apple_spoiled": {
 			      "Binding": {
-			        "ConceptualEntity": "Dim Representative Criterion"
+			        "ConceptualEntity": "Fact Simulation Summary"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "dim_representative_criterion": {
+			        "fact_simulation_summary": {
 			          "Target": {
-			            "Entity": "dim_representative_criterion"
+			            "Entity": "fact_simulation_summary"
 			          }
 			        },
-			        "dim_representative_criterion.percentile_name": {
+			        "fact_simulation_summary.apple_spoiled": {
 			          "Target": {
-			            "Entity": "dim_representative_criterion.percentile_name"
+			            "Entity": "fact_simulation_summary.apple_spoiled"
 			          }
 			        }
 			      },
@@ -9321,32 +9899,32 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "dim_representative_criterion"
+			              "Role": "fact_simulation_summary"
 			            },
 			            "Object": {
-			              "Role": "dim_representative_criterion.percentile_name"
+			              "Role": "fact_simulation_summary.apple_spoiled"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_representative_criteria_have_percentile_names"
+			          "ID": "fact_simulation_summaries_have_apple_spoiled"
 			        }
 			      ]
 			    },
-			    "dim_representative_criterion_has_metric_sort": {
+			    "fact_simulation_summary_has_unfulfilled_apple_demand": {
 			      "Binding": {
-			        "ConceptualEntity": "Dim Representative Criterion"
+			        "ConceptualEntity": "Fact Simulation Summary"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "dim_representative_criterion": {
+			        "fact_simulation_summary": {
 			          "Target": {
-			            "Entity": "dim_representative_criterion"
+			            "Entity": "fact_simulation_summary"
 			          }
 			        },
-			        "dim_representative_criterion.metric_sort": {
+			        "fact_simulation_summary.unfulfilled_apple_demand": {
 			          "Target": {
-			            "Entity": "dim_representative_criterion.metric_sort"
+			            "Entity": "fact_simulation_summary.unfulfilled_apple_demand"
 			          }
 			        }
 			      },
@@ -9354,15 +9932,114 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "dim_representative_criterion"
+			              "Role": "fact_simulation_summary"
 			            },
 			            "Object": {
-			              "Role": "dim_representative_criterion.metric_sort"
+			              "Role": "fact_simulation_summary.unfulfilled_apple_demand"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_representative_criteria_have_metric_sorts"
+			          "ID": "fact_simulation_summaries_have_unfulfilled_apple_demands"
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary_has_cost_per_apple_eaten": {
+			      "Binding": {
+			        "ConceptualEntity": "Fact Simulation Summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_simulation_summary": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary"
+			          }
+			        },
+			        "fact_simulation_summary.cost_per_apple_eaten": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary.cost_per_apple_eaten"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_simulation_summary"
+			            },
+			            "Object": {
+			              "Role": "fact_simulation_summary.cost_per_apple_eaten"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_simulation_summaries_have_cost_per_apple_eaten"
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary_has_cost_per_apple_eaten_bin_center": {
+			      "Binding": {
+			        "ConceptualEntity": "Fact Simulation Summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_simulation_summary": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary"
+			          }
+			        },
+			        "fact_simulation_summary.cost_per_apple_eaten_bin_center": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary.cost_per_apple_eaten_bin_center"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_simulation_summary"
+			            },
+			            "Object": {
+			              "Role": "fact_simulation_summary.cost_per_apple_eaten_bin_center"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_simulation_summaries_have_cost_per_apple_eaten_bin_center"
+			        }
+			      ]
+			    },
+			    "fact_simulation_summary_has_annual_spoilage_bin_center": {
+			      "Binding": {
+			        "ConceptualEntity": "Fact Simulation Summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fact_simulation_summary": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary"
+			          }
+			        },
+			        "fact_simulation_summary.annual_spoilage_bin_center": {
+			          "Target": {
+			            "Entity": "fact_simulation_summary.annual_spoilage_bin_center"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fact_simulation_summary"
+			            },
+			            "Object": {
+			              "Role": "fact_simulation_summary.annual_spoilage_bin_center"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fact_simulation_summaries_have_annual_spoilage_bin_centers"
 			        }
 			      ]
 			    },

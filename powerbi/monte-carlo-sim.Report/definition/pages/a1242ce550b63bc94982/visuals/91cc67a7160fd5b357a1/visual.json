@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "91cc67a7160fd5b357a1",
   "position": {
-    "x": 56,
-    "y": 33,
+    "x": 56.396538158929978,
+    "y": 33.233674272226594,
     "z": 0,
-    "width": 1168,
-    "height": 54,
+    "height": 67.474429583005517,
+    "width": 1167.20692368214,
     "tabOrder": 0
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "When should you stock up on apples?",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "30pt",
-                      "color": "#132C33",
-                      "fontWeight": "bold"
+                      "color": "#132c33"
                     }
                   }
                 ]

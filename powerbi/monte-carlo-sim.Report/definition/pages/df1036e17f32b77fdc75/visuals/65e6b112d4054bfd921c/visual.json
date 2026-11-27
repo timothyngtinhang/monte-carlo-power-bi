@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "2aa1ad39c5b882101592",
+  "name": "65e6b112d4054bfd921c",
   "position": {
-    "x": 33.924566768603469,
-    "y": 54.801223241590215,
-    "z": 4000,
-    "height": 67.849133537206939,
-    "width": 326.19775739041796,
-    "tabOrder": 4000
+    "x": 58,
+    "y": 138,
+    "z": 6000,
+    "height": 64,
+    "width": 664,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Expected Cost per Apple Consumed",
+                    "value": "Policy percentiles",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "18pt",
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -30,9 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Average across simulations · Lower is better",
+                    "value": "Right-click a value and choose Drill through → Representative Run Daily.",
                     "textStyle": {
-                      "fontSize": "12pt"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#4b6268"
                     }
                   }
                 ]

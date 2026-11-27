@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "e98d1ddfa45043cddcf4",
   "position": {
     "x": 844,
     "y": 151,
     "z": 4000,
-    "width": 374,
     "height": 88,
+    "width": 374,
     "tabOrder": 4000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "365",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "25pt",
-                      "color": "#00675E",
-                      "fontWeight": "bold"
+                      "color": "#00675e"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#4B6268"
+                      "color": "#4b6268"
                     }
                   }
                 ]
@@ -46,7 +46,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "background": [
         {
@@ -79,6 +78,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

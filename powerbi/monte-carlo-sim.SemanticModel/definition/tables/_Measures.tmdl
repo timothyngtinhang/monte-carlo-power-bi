@@ -110,6 +110,44 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Daily Batch Price' = IF(HASONEVALUE('Fact Representative Daily'[Simulation Run ID]), SELECTEDVALUE('Fact Representative Daily'[Price]))
+		formatString: 0.00
+		displayFolder: Drillthrough measure
+		lineageTag: cde22ae0-8146-4132-b5fd-e563820ebe51
+
+	measure 'Price on Purchase Days' = IF(SUM('Fact Representative Daily'[Apple Count]) > 0, [Daily Batch Price])
+		formatString: 0.00
+		displayFolder: Drillthrough measure
+		lineageTag: 55bbf7d7-37ba-4a60-a479-814e598cab21
+
+	measure 'Purchase Reason' = if( [Price on Purchase Days] > [Selected Price Threshold] , "Emergency Restock", "Price-Rule Restock")
+		displayFolder: Drillthrough measure
+		lineageTag: ec25c429-c1bf-41ee-8d72-1d2b556f835d
+
+	measure 'Emergency Restock Price' = if ( [Purchase Reason] == "Emergency Restock", [Price on Purchase Days])
+		displayFolder: Drillthrough measure
+		lineageTag: 89201b41-b2ce-40b0-a225-f738cf839a0d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Price Rule Restock Price' = if([Price on Purchase Days]< [Selected Price Threshold], [Price on Purchase Days])
+		displayFolder: Drillthrough measure
+		lineageTag: 86b157f5-511f-45c7-a28f-6ea62fa080da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'End-of-day Inventory' = IF(HASONEVALUE('Fact Representative Daily'[Simulation Run ID]), SELECTEDVALUE('Fact Representative Daily'[Remaining Inventory]))
+		formatString: 0
+		lineageTag: 41ae24e5-50ac-4a42-9723-a36993a453c6
+
+	measure 'Emergency Restock Day' = if (not ISBLANK([Price on Purchase Days]) ,if ( [Purchase Reason] == "Emergency Restock", [End-of-day Inventory]))
+		formatString: 0
+		lineageTag: ea180faf-b3c9-480c-9c9d-8258d192e0ba
+
+	measure 'Price Rule Restock Day' = if(not ISBLANK([Price on Purchase Days]), if([Purchase Reason] == "Price-Rule Restock", [End-of-day Inventory]))
+		formatString: 0
+		lineageTag: 13d9e330-7d88-49fb-92ee-b430c23997d9
+
 	column Column1
 		dataType: string
 		lineageTag: 29d2b20d-d857-4117-ba06-75a5217ce529

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "839e9fd7990824e85936",
   "position": {
     "x": 56,
     "y": 389,
     "z": 6000,
-    "width": 437,
     "height": 174,
+    "width": 437,
     "tabOrder": 6000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "What we simulate",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#132C33",
-                      "fontWeight": "bold"
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#132C33"
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -48,7 +48,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#132C33"
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -60,7 +60,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#132C33"
+                      "color": "#132c33"
                     }
                   }
                 ]

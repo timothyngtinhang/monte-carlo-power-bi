@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "de12f67edf46ead1f005",
   "position": {
-    "x": 520,
-    "y": 267,
+    "x": 519.65381589299761,
+    "y": 259.82690794649881,
     "z": 7000,
-    "width": 700,
-    "height": 60,
+    "height": 67.474429583005517,
+    "width": 699.92132179386317,
     "tabOrder": 7000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "Example simulated price path",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#132C33",
-                      "fontWeight": "bold"
+                      "color": "#132c33"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#4B6268"
+                      "color": "#4b6268"
                     }
                   }
                 ]
