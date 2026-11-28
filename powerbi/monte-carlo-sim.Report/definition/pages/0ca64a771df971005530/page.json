@@ -190,5 +190,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "4afe0455d188e8aaffda",
+      "target": "91ce094bb1f84bd581c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "91ce094bb1f84bd581c0",
+      "target": "4afe0455d188e8aaffda",
+      "type": "NoFilter"
+    }
+  ]
 }
